@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Todo View" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body>
+    <header>
+
+      <!-- Greeting -->
+      <h1>
+        <% current = Time.current.hour %>
+        <%= if current >= 5 && current < 12
+              "Good morning!"
+            elsif current >= 12 && current < 17
+              "Good afternoon!"
+            elsif current >= 17 && current < 21
+              "Good evening!"
+            else
+              "Good night!"
+            end %>
+      </h1>
+
+      <!-- Total visits -->
+      <p>
+        <% if @visit_count && @visit_count > 1 %>
+          Visit Count: <%= @visit_count %> times
+        <% else %>
+          Welcome! This is your first visit
+        <% end %>
+      </p>
+
+      <!-- Page visits -->
+      <p>
+        <% if @page_visit_count && @page_visit_count > 1 %>
+          You’ve visited this page <%= @page_visit_count %> times.
+        <% else %>
+          It’s your first time here.
+        <% end %>
+      </p>
+
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
+
+    <footer>
+
+      <!-- Last visit -->
+      <p>
+        <% if session[:last_visited].present? %>
+          Last Visited: <%= time_ago_in_words(session[:last_visited]) %> ago.
+        <% else %>
+          It’s your first time visiting
+        <% end %>
+      </p>
+
+    </footer>
+  </body>
+</html>
